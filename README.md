@@ -21,13 +21,9 @@
 
 ### 支持时区
 
-默认时区为 `Asia/Shanghai`，当前内置以下常用时区：
+默认时区为 `Asia/Shanghai`。
 
-- `Asia/Shanghai`
-- `UTC`
-- `America/New_York`
-- `Europe/London`
-- `Asia/Tokyo`
+如果浏览器支持 `Intl.supportedValuesOf("timeZone")`，时区下拉框会自动使用浏览器提供的完整 IANA 时区列表；如果不支持，则回退到内置常用时区列表。
 
 ### 使用方式
 
@@ -85,13 +81,9 @@ A zero-dependency static timestamp converter that supports current timestamp dis
 
 ### Supported Time Zones
 
-The default time zone is `Asia/Shanghai`. The following common time zones are built in:
+The default time zone is `Asia/Shanghai`.
 
-- `Asia/Shanghai`
-- `UTC`
-- `America/New_York`
-- `Europe/London`
-- `Asia/Tokyo`
+If the browser supports `Intl.supportedValuesOf("timeZone")`, the time zone dropdown uses the full IANA time zone list provided by the browser. Otherwise, it falls back to a small built-in list of common time zones.
 
 ### Usage
 

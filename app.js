@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const TIME_ZONES = [
+  const FALLBACK_TIME_ZONES = [
     "Asia/Shanghai",
     "UTC",
     "America/New_York",
@@ -472,12 +472,25 @@
     return unit === "seconds" ? String(Math.floor(timestampMs / 1000)) : String(timestampMs);
   }
 
+  function getSupportedTimeZones() {
+    if (typeof Intl.supportedValuesOf === "function") {
+      const zones = Intl.supportedValuesOf("timeZone");
+
+      if (Array.isArray(zones) && zones.length > 0) {
+        return zones.includes("UTC") ? zones : ["UTC", ...zones];
+      }
+    }
+
+    return FALLBACK_TIME_ZONES;
+  }
+
   function populateTimeZones() {
     const selects = [elements.timestampZone, elements.dateZone, elements.batchZone];
+    const timeZones = getSupportedTimeZones();
 
     for (const select of selects) {
       select.innerHTML = "";
-      for (const zone of TIME_ZONES) {
+      for (const zone of timeZones) {
         const option = document.createElement("option");
         option.value = zone;
         option.textContent = zone;
@@ -783,5 +796,6 @@
     dateToTimestamp,
     formatDateTime,
     dateTimeToTimestampMs,
+    getSupportedTimeZones,
   };
 })();
